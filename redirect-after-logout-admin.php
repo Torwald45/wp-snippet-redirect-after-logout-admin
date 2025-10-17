@@ -7,12 +7,12 @@
  * @author      Torwald45
  * @link        https://github.com/Torwald45/wp-snippet-redirect-after-logout-admin
  * @license     GPL-2.0-or-later
- * @version     1.0.0
+ * @version     2.0.0
  */
 
-add_action('wp_logout', 'torwald45_auto_redirect_after_logout');
+add_action('wp_logout', 'torwald45_logout_redirect_home');
 
-function torwald45_auto_redirect_after_logout() {
-    wp_redirect( home_url() );
+function torwald45_logout_redirect_home() {
+    wp_redirect(home_url());
     exit();
 }

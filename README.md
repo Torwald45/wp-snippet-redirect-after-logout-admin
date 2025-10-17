@@ -18,46 +18,63 @@ Automatically redirect users to homepage after logout instead of default WordPre
 
 ### Method 1: functions.php
 
-1. Open your theme's `functions.php` file
-2. Copy the entire content from `redirect-after-logout-admin.php`
-3. Paste at the end of your `functions.php`
+1. Open your theme's functions.php file
+2. Copy the entire content from redirect-after-logout-admin.php
+3. Paste at the end of your functions.php
 4. Save the file
 
 ### Method 2: Code Snippets Plugin
 
-1. Install and activate the [Code Snippets](https://wordpress.org/plugins/code-snippets/) plugin
-2. Go to Snippets → Add New
-3. Copy content from `redirect-after-logout-admin.php` **WITHOUT the opening `<?php` tag**
+1. Install and activate the Code Snippets plugin
+2. Go to Snippets - Add New
+3. Copy content from redirect-after-logout-admin.php WITHOUT the opening php tag
 4. Paste into the Code field
 5. Activate the snippet
 
 ## Usage
 
-After installation, users will be automatically redirected to homepage when they logout.
+After installation, users will automatically be redirected to homepage after logout.
 
-### Customize redirect URL
+To verify:
+1. Login to WordPress admin
+2. Logout from admin panel
+3. You should be redirected to homepage instead of login screen
 
-To redirect to a different page instead of homepage, modify the code:
-```php
-// Redirect to custom page
-wp_redirect( home_url('/your-page/') );
+## Technical Details
 
-// Redirect to login page with message
-wp_redirect( wp_login_url() . '?loggedout=true' );
+### Action Hook
+- Hook: wp_logout (triggered after user logout)
+- Priority: 10 (default)
+- Arguments: 0
 
-// Redirect to previous page
-wp_redirect( wp_get_referer() );
-```
+### Functions
+- torwald45_logout_redirect_home() - redirects user to homepage after logout
 
-## Why use this?
+### Redirect Target
+- Target URL: home_url() - WordPress homepage
+- Method: wp_redirect() - WordPress redirect function
+- Exit: Immediate exit() to prevent further execution
 
-- **Better UX:** Users stay on your site instead of seeing login screen
-- **Professional:** Smoother logout experience
-- **Simple:** No complex configuration needed
+## Customization
+
+To redirect to different URL, modify the home_url() function:
+
+Redirect to custom page:
+wp_redirect(home_url('/thank-you/'));
+
+Redirect to external URL:
+wp_redirect('https://example.com');
+
+Redirect to login page with message:
+wp_redirect(wp_login_url() . '?loggedout=true');
+
+## Migration from v1.0.0
+
+No migration needed - this snippet uses action hook only and stores no data.
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for version history.
+See CHANGELOG.md for version history.
 
 ## License
 
@@ -65,4 +82,4 @@ GPL v2 or later
 
 ## Author
 
-[Torwald45](https://github.com/Torwald45)
+Torwald45
