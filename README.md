@@ -1,6 +1,6 @@
 # WP Snippet: Redirect After Logout Admin
 
-Automatically redirect users to homepage after logout instead of default WordPress login screen.
+Automatically redirect users to homepage after logout instead of default WP login screen.
 
 ## Features
 
@@ -11,7 +11,7 @@ Automatically redirect users to homepage after logout instead of default WordPre
 
 ## Requirements
 
-- WordPress 5.0 or higher
+- WP 5.0 or higher
 - PHP 7.4 or higher
 
 ## Installation
@@ -36,7 +36,7 @@ Automatically redirect users to homepage after logout instead of default WordPre
 After installation, users will automatically be redirected to homepage after logout.
 
 To verify:
-1. Login to WordPress admin
+1. Login to WP admin
 2. Logout from admin panel
 3. You should be redirected to homepage instead of login screen
 
@@ -51,8 +51,8 @@ To verify:
 - torwald45_logout_redirect_home() - redirects user to homepage after logout
 
 ### Redirect Target
-- Target URL: home_url() - WordPress homepage
-- Method: wp_redirect() - WordPress redirect function
+- Target URL: home_url() - WP homepage
+- Method: wp_redirect() - WP redirect function
 - Exit: Immediate exit() to prevent further execution
 
 ## Customization
